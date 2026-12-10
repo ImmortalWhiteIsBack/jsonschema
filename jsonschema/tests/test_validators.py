@@ -2053,6 +2053,13 @@ class TestDraft202012Validator(ValidatorTestMixin, TestCase):
     valid: tuple[dict, dict] = ({}, {})
     invalid = {"type": "integer"}, "foo"
 
+    def test_multipleOf_with_large_integer_and_integral_float(self):
+        validator = self.Validator({"multipleOf": 11.0})
+        self.assertTrue(
+            validator.is_valid(9007199254740995),
+        )
+        self.assertFalse(validator.is_valid(9007199254740996))
+
 
 class TestLatestValidator(TestCase):
     """
